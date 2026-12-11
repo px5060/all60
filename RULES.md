@@ -64,6 +64,8 @@ analiza modeli — `all50/analiza/PROJEKT.md`. Źródłem prawdy o liczeniu jest
   - M6: 4× 000∪010∪300 · TRIGGER 001∪011 · +8
   - M7: 5× 000∪001∪100 · TRIGGER 100∪101 · +3
 - Krok teraz: `results[i].live.nextK` (karta: „cykl#… · Kn jeśli wpadnie …”).
+- Łańcuch zakładu (`UT.A.chain`, zeszyt w RAZEM i w MOJE, 2.21.0): **STEP = cała seria do progu** (kody HIT… + pierwszy kod zbioru
+  po progu), TRIGGER = wiersz TRIGGER. Wcześniej STEP był ostatnim kodem zbioru przed TRIGGEREM, więc gry miały raz 1, raz kilka kodów STEP.
 
 ### BUST (xx1 · K8) — BUST 012 (12 modeli `B…`) + BUST ODM (14 modeli `P…`)
 - Silnik jak SZUKAJ: STEP **SERIA** (× x pod rząd) albo **UKŁAD** (p → q) → TRIGGER → zakład xx1 na TRIGGER + off; progresja K8 trwała.
@@ -96,6 +98,10 @@ analiza modeli — `all50/analiza/PROJEKT.md`. Źródłem prawdy o liczeniu jest
   - P2C: UKŁAD x01 → x1x · TRIGGER 1xx → 0xx∪3xx · +1
   - P2E: UKŁAD x10 → xx1 · TRIGGER x0x → 010 · +2
 - Krok teraz: statystyki „Stan teraz: krok kN” (karta: „cykl#… · kN …”).
+- Łańcuch zakładu (`UT.A.chain`, 2.21.0): UKŁAD — STEP to zawsze oba kody wzoru (p i q), także gdy p jest wierszem wyniku
+  poprzedniej gry; SERIA — kody serii. Kod wspólny ostatniego STEP i pierwszego TRIGGERA jest w obu listach („STEP / TRIGGER”).
+- `T60.inM(id, fn)` (2.21.0): `fn(mi)` dla modelu z dowolnej grupy (BUST / BUST ODM) przy filtrze „wszystkie” — tabela przełącza
+  grupę i filtr tylko na czas wywołania (jak `rowRes` / `track`); z tego MOJE bierze zeszyt i statystyki np. P0C, gdy w RAZEM wybrana grupa BUST.
 
 ### TRÓJKA xx1 V1.3 (K8) — T1 +8, T1 +9, COMBO +8&+9
 - **Baza V1.3** na xx1: dwa xx1 pod rząd = **para** (1.) + **SPRAWDŹ** (2.); **trzeci kod** rozstrzyga — xx1 = WIN cyklu z M = K bazy,
@@ -132,12 +138,16 @@ analiza modeli — `all50/analiza/PROJEKT.md`. Źródłem prawdy o liczeniu jest
 ## Appka MOJE korzysta z RAZEM T60 — nie zmieniać bez zmiany w MOJE
 
 - MOJE otwiera RAZEM w ukrytej ramce i czyta: `__MOJE` (MOJE GRY `t60razem_v1_moje`, zakłady `t60razem_v1_bets`, `track`, `rowRes`, `betList`,
-  `lab`), `T60.cards()` (linijki kart, a dla PIKOFF / MIX3 pola **`krok` / `stawka` / `okno`**), `UT.A` (`models`, `cell`, `stats`).
+  `lab`), `T60.cards()` (linijki kart, a dla PIKOFF / MIX3 pola **`krok` / `stawka` / `okno`**), `UT.A` (`models`, `cell`, `stats`, `chain`),
+  `UT.znacz`, `T60.inM` (BUST: model z innej grupy niż wybrana). Znaczniki STEP / TRIGGER w zeszycie MOJE (1.77.2) biorą się z `chain`
+  (albo z okna etykiet triggera) — zmiana łańcucha zmienia zeszyt w MOJE.
 - Krok modelu w MOJE: pole `krok` na karcie → linijka karty z „kN” / „krok N” („off +N · K8” to limit, nie krok) → TRÓJKA „Baza teraz … K=N”
   → ostatni rozstrzygnięty zakład w tabeli. Sprawdzone na wszystkich modelach RAZEM T50 / T60 (MOJE 1.57.1–1.58.0).
 
 ## Historia (najważniejsze zmiany)
 
+- 2.21.0 (11.12) — łańcuch zakładu do zeszytu: TOP5 1.3.1 / TOP7 1.4.1 — STEP = cała seria do progu; BUST 2.0.1 — UKŁAD zawsze oba kody
+  STEP, `T60.inM` dla MOJE (modele z drugiej grupy, np. P0C). Każda gra modelu ma teraz tyle samo STEP / TRIGGER.
 - 2.20.0 (26.11) — PIKOFF 1.2.7 i MIX3 1.1.1 podają krok wprost („Stan teraz” + pole krok na karcie).
 - 29.10 — kwadraciki wyników: 2. dotknięcie pokazuje, co było po takim wyniku.
 - 26.10 — Zeszyt z RAZEM (opisy jak w kolumnie GRA, zakład do gry), przełącznik Statystyki ⇄ Zeszyt także w oknie karty z GRA.
